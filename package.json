@@ -1,0 +1,8 @@
+{
+  "name": "answer-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A cute question game with a runaway No, editable questions and celebrations",
+  "scripts": {"check": "node --check app.js", "start": "python -m http.server 8000"}
+}

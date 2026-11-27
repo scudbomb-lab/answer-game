@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta name="description" content="Your question. One very shy No. A tiny game made for big smiles.">
+<title>Answer Game</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"><span class="sticker">✦</span><span class="sticker">♡</span><span class="sticker">✿</span><span class="sticker">✧</span><span class="sticker">♡</span></div>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#" aria-label="Answer Game home"><span class="brand-mark" aria-hidden="true">✿</span> Answer Game</a><div class="toolbar"><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">♫ Sound on</button><button id="edit-button" type="button">✎ Your question</button></div></header>
+<main class="game-card" data-enter>
+<div class="eyebrow">a tiny game with a cheeky twist</div>
+<div class="mascot" aria-hidden="true">🐰<span class="mascot-spark">✦</span></div>
+<h1>Answer Game<span aria-hidden="true">♡</span></h1>
+<p class="intro">Your question. One very shy No.</p>
+<div class="question-wrap"><p id="question-display" class="question" aria-live="polite">Are we getting a sweet treat today?</p></div>
+<div class="arena" id="arena"><button id="yes-button" class="btn btn-yes" type="button">Yes!</button><span id="no-button" class="btn btn-no" role="button" aria-disabled="true" tabindex="0" aria-label="No — playful runaway button">No</span></div>
+<p id="hint" class="hint" aria-live="polite">Psst… No has somewhere else to be.</p>
+</main>
+<footer class="footer-note">Just for giggles. You can always leave or change the question. <span aria-hidden="true">✿</span></footer>
+</div>
+<dialog id="editor" class="editor editor-dialog"><form id="editor-form" class="editor-form">
+<div class="dialog-header"><div><p class="eyebrow">make it yours</p><h2>A question, from you.</h2></div><button id="close-editor" type="button" aria-label="Close editor">×</button></div>
+<label for="question-input">Your question</label><textarea id="question-input" maxlength="180" rows="3" required placeholder="Movie night and snacks?"></textarea>
+<div class="field-row"><div><label for="yes-input">Yes button</label><input id="yes-input" maxlength="20" required value="Yes!"></div><div><label for="no-input">Runaway button</label><input id="no-input" maxlength="20" required value="No"></div></div>
+<p class="editor-tip">Try an inside joke, a silly dare, or a snack request. Saved on this device.</p>
+<div class="dialog-actions"><button id="preview-button" class="btn btn-yes" type="submit">Let’s play ✦</button><button id="share-button" type="button">Copy question link</button></div>
+<p id="editor-status" role="status"></p>
+</form></dialog>
+<dialog id="celebration" class="celebration"><div class="celebration-icon" aria-hidden="true">🎀</div><p class="eyebrow">officially a yes!</p><h2>Yay, you said yes!</h2><p id="celebration-question"></p><div class="dialog-actions"><button id="play-again" class="btn btn-yes" type="button">Again! ✦</button><button id="make-another" type="button">New question</button></div></dialog>
+</body></html>
