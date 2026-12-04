@@ -1,34 +1,38 @@
 <!doctype html>
 <html lang="en" data-type="software">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
-<meta name="description" content="Your question. One very shy No. A tiny game made for big smiles.">
-<title>Answer Game</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming"><meta name="description" content="Send a silly question, try to catch No, and collect a tiny Certificate of YES."><title>Answer Game · The Yes Club</title><link rel="stylesheet" href="styles.css"><script src="certificates.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
-<canvas id="confetti" aria-hidden="true"></canvas>
-<div class="ambient" aria-hidden="true"><span class="sticker">✦</span><span class="sticker">♡</span><span class="sticker">✿</span><span class="sticker">✧</span><span class="sticker">♡</span></div>
+<svg class="symbol-bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bunny" viewBox="0 0 100 88"><g stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M33 42C23 22 21 7 28 7c7 0 14 19 17 30M50 37c2-19 9-33 15-30s3 21-3 34" fill="#f8d8d4"/><path d="M76 57c0 14-12 23-29 23S18 72 18 59s12-24 29-24c15 0 29 8 29 22Z" fill="#fff5dd"/><path d="M54 51v3m13-3v3" stroke-width="4"/><path d="m59 59 4 1-2 2z" fill="currentColor"/><path d="M60 63c-1 4-4 5-7 3m8-3c1 3 4 4 7 2" fill="none"/><path d="m24 58-13-3m13 8-12 2m63-9 11-4m-11 9 11 2" fill="none"/></g></symbol>
+</defs></svg>
 <div class="app-shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Answer Game home"><span class="brand-mark" aria-hidden="true">✿</span> Answer Game</a><div class="toolbar"><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">♫ Sound on</button><button id="edit-button" type="button">✎ Your question</button></div></header>
-<main class="game-card" data-enter>
-<div class="eyebrow">a tiny game with a cheeky twist</div>
-<div class="mascot" aria-hidden="true">🐰<span class="mascot-spark">✦</span></div>
-<h1>Answer Game<span aria-hidden="true">♡</span></h1>
-<p class="intro">Your question. One very shy No.</p>
-<div class="question-wrap"><p id="question-display" class="question" aria-live="polite">Are we getting a sweet treat today?</p></div>
-<div class="arena" id="arena"><button id="yes-button" class="btn btn-yes" type="button">Yes!</button><span id="no-button" class="btn btn-no" role="button" aria-disabled="true" tabindex="0" aria-label="No — playful runaway button">No</span></div>
-<p id="hint" class="hint" aria-live="polite">Psst… No has somewhere else to be.</p>
-</main>
-<footer class="footer-note">Just for giggles. You can always leave or change the question. <span aria-hidden="true">✿</span></footer>
-</div>
-<dialog id="editor" class="editor editor-dialog"><form id="editor-form" class="editor-form">
-<div class="dialog-header"><div><p class="eyebrow">make it yours</p><h2>A question, from you.</h2></div><button id="close-editor" type="button" aria-label="Close editor">×</button></div>
-<label for="question-input">Your question</label><textarea id="question-input" maxlength="180" rows="3" required placeholder="Movie night and snacks?"></textarea>
-<div class="field-row"><div><label for="yes-input">Yes button</label><input id="yes-input" maxlength="20" required value="Yes!"></div><div><label for="no-input">Runaway button</label><input id="no-input" maxlength="20" required value="No"></div></div>
-<p class="editor-tip">Try an inside joke, a silly dare, or a snack request. Saved on this device.</p>
-<div class="dialog-actions"><button id="preview-button" class="btn btn-yes" type="submit">Let’s play ✦</button><button id="share-button" type="button">Copy question link</button></div>
-<p id="editor-status" role="status"></p>
-</form></dialog>
-<dialog id="celebration" class="celebration"><div class="celebration-icon" aria-hidden="true">🎀</div><p class="eyebrow">officially a yes!</p><h2>Yay, you said yes!</h2><p id="celebration-question"></p><div class="dialog-actions"><button id="play-again" class="btn btn-yes" type="button">Again! ✦</button><button id="make-another" type="button">New question</button></div></dialog>
+<header class="topbar"><a class="brand" href="#" aria-label="Answer Game home"><span class="brand-mark" aria-hidden="true">✦</span><span>Answer Game</span></a><nav class="toolbar" aria-label="Game tools"><button id="sound-toggle" type="button" aria-pressed="true">♫ Sound on</button><button id="edit-button" type="button" hidden>New question</button><button id="view-certificates" type="button">Certificates <span aria-hidden="true">↗</span></button></nav></header>
+<main class="game-card" id="main-card" data-stage="setup">
+<div class="card-top"><p class="eyebrow">THE YES CLUB <span aria-hidden="true">/</span> PLAY DEPARTMENT</p><span class="folio" id="folio" aria-hidden="true">01 / 03</span></div>
+<section id="editor" aria-labelledby="setup-title">
+<div class="hero"><div><p class="kicker">01 · QUESTION MAKER</p><h1 id="setup-title">Make a little<br><em>mischief.</em></h1></div><div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 88"><use href="#bunny"/></svg><small>YES CLUB</small></div></div>
+<p class="intro">Write a question for a friend. They bring the name; we bring the runaway No.</p>
+<form id="editor-form" class="editor-form">
+<label for="question-input">What do you want to ask?</label><textarea id="question-input" maxlength="180" rows="2" required placeholder="Should we get waffles after school?"></textarea>
+<div class="field-note"><span>Try a snack request or an inside joke.</span><span id="character-count">0 / 180</span></div>
+<details id="custom-labels"><summary>Change the button labels</summary><div class="field-row"><div><label for="yes-input">Yes button</label><input id="yes-input" maxlength="20" required value="Yes!"></div><div><label for="no-input">Runaway button</label><input id="no-input" maxlength="20" required value="No"></div></div></details>
+<div id="setup-storage" class="storage-panel" hidden><p id="setup-count" role="status"></p><div class="storage-actions"><button id="setup-gallery" type="button">View certificates</button><button id="setup-clear" type="button">Clear all</button></div></div>
+<div class="actions"><button id="preview-button" class="primary" type="submit">Play on this device <span aria-hidden="true">→</span></button><button id="share-button" class="secondary" type="button">Copy question link</button></div>
+<p id="editor-status" class="status" role="status"></p>
+</form></section>
+<section id="player-stage" hidden aria-labelledby="player-heading">
+<div class="hero"><div><p id="stage-label" class="kicker">02 · PLAYER CHECK-IN</p><h1 id="player-heading" tabindex="-1">Who’s <em>playing?</em></h1></div><div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 88"><use href="#bunny"/></svg><small>YES CLUB</small></div></div>
+<p id="round-intro" class="intro"></p>
+<form id="name-form" class="name-form"><label for="player-name">Name on your certificate</label><input id="player-name" maxlength="48" required autocomplete="off" placeholder="Your name or nickname"><button class="primary" type="submit">Open the question <span aria-hidden="true">→</span></button><p class="fine">Only saved in this browser. No signup, no scoreboard.</p></form>
+<section id="play-round" hidden aria-label="Play the question"><div class="question-wrap"><span class="kicker">THE QUESTION</span><p id="question-display" class="question"></p></div>
+<div class="arena" id="arena"><button id="yes-button" class="btn btn-yes" type="button">Yes!</button><button id="no-button" class="btn btn-no" type="button" aria-label="No, playful runaway button">No</button></div><p id="hint" class="hint" aria-live="polite">Psst… No has somewhere else to be.</p><p id="round-status" class="status" role="status"></p></section></section>
+<div class="card-foot"><span>✷ JUST FOR GIGGLES</span><span>NO PRESSURE. REALLY.</span></div>
+</main><footer class="footer-note">A little game, not a real promise. You can always leave.</footer></div>
+<dialog id="celebration" aria-labelledby="celebration-title"><div class="dialog-top"><span class="kicker">✷ SIGNED, SEALED, SILLY.</span><button id="close-celebration" class="close" aria-label="Close celebration" type="button">×</button></div>
+<h2 id="celebration-title">It’s a <em>YES!</em></h2><p id="celebration-question" class="sr-only"></p><img id="certificate-preview" class="certificate-preview" alt="Your personalized Certificate of YES" hidden><p id="certificate-status" class="status" role="status"></p><div class="actions"><button id="download-certificate" class="primary" hidden type="button">Download PNG ↓</button><button id="play-again" class="secondary" type="button">Play again</button><button id="make-another" class="text-btn" type="button">New question</button></div></dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<dialog id="gallery" aria-labelledby="gallery-title"><div class="dialog-top"><span class="kicker">THE YES CLUB / ARCHIVE</span><button id="close-gallery" class="close" type="button" aria-label="Close certificates">×</button></div><h2 id="gallery-title">The <em>keepsake drawer.</em></h2><p id="gallery-count" tabindex="-1" role="status"></p><p class="fine">Save up to ten. A downloaded PNG is yours to keep, even after you empty the drawer.</p><ul id="certificate-list" class="certificate-list"></ul><div class="actions"><button id="gallery-done" class="primary" type="button">Done</button><button id="gallery-clear" class="text-btn" type="button">Clear all</button></div></dialog>
 </body></html>
